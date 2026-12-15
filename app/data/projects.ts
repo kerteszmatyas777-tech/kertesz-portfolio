@@ -1,6 +1,7 @@
 export type Project = {
   title: string;
   slug: string;
+  isPublished?: boolean;
   category: string;
   categoryKey: "brandIdentity" | "publishing";
   categoryLabel?: {
@@ -243,6 +244,7 @@ export const projects: Project[] = [
   {
     title: "Szolnok Vár Projektkiadvány",
     slug: "szolnok-var",
+    isPublished: false,
     category: "Publishing",
     categoryKey: "publishing",
     image: "/projects/Portfolio_20258.jpg",
@@ -257,3 +259,7 @@ export const projects: Project[] = [
     gallery: [],
   },
 ];
+
+export const publishedProjects = projects.filter(
+  (project) => project.isPublished !== false
+);

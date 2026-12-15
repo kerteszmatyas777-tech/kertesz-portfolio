@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "./data/projects";
+import { publishedProjects as projects } from "./data/projects";
 import { serviceSlugs } from "./data/services";
 
 const siteUrl = "https://www.kerteszmatyas.hu";

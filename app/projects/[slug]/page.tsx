@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Footer from "@/app/components/Footer";
 import Navbar from "@/app/components/Navbar";
 import ProjectPageContent from "@/app/components/ProjectPageContent";
-import { projects } from "@/app/data/projects";
+import { publishedProjects as projects } from "@/app/data/projects";
 import { notFound } from "next/navigation";
 
 type Props = {

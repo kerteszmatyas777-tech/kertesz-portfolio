@@ -1,7 +1,7 @@
 "use client";
 
 import ProjectCard from "./ProjectCard";
-import { projects } from "../data/projects";
+import { publishedProjects as projects } from "../data/projects";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
 import { useEffect, useRef, useState } from "react";
