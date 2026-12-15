@@ -32,7 +32,7 @@ export const projects: Project[] = [
     slug: "kovesd-a-hangot",
     category: "Brand Identity",
     categoryKey: "brandIdentity",
-    image: "/projects/kovesd a hangot/Kövesd a Hangot webre.png",
+    image: "/projects/kovesd a hangot/Kövesd a Hangot webre.png",
 
     year: "",
     client: "",
@@ -50,10 +50,10 @@ export const projects: Project[] = [
     challenge: "",
     solution: "",
     gallery: [
-      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat magyar.jpg",
+      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat magyar.jpg",
     ],
     galleryEn: [
-      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat angol.jpg",
+      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat angol.jpg",
     ],
   },
 
