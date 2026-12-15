@@ -165,10 +165,15 @@ export default function Projects() {
           {[
             { project: previousProject, position: "left" as const },
             { project: nextProject, position: "right" as const },
-          ].map(({ project, position }) => (
+          ].map(({ project, position }) => {
+            const previewIndex = position === "left"
+              ? (activeIndex - 1 + projects.length) % projects.length
+              : (activeIndex + 1) % projects.length;
+
+            return (
             <motion.div
               key={`${position}-${project.slug}`}
-              className={`pointer-events-none absolute top-4 h-[calc(100%-2rem)] w-[70%] ${position === "left" ? "left-0 origin-right" : "right-0 origin-left"}`}
+              className={`absolute top-4 h-[calc(100%-2rem)] w-[70%] ${position === "left" ? "left-0 origin-right" : "right-0 origin-left"}`}
               initial={false}
               animate={{
                 x: position === "left" ? "-16%" : "16%",
@@ -179,17 +184,19 @@ export default function Projects() {
               }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="pointer-events-none h-full overflow-hidden rounded-[12px] brightness-[0.62] shadow-[0_24px_70px_rgba(17,59,142,0.22)]">
+              <div className="h-full overflow-hidden rounded-[12px] brightness-[0.62] shadow-[0_24px_70px_rgba(17,59,142,0.22)]">
                 <ProjectCard
                   title={project.title}
                   category={project.categoryLabel?.[language] ?? t.projects.categories[project.categoryKey]}
                   image={project.image}
                   slug={project.slug}
                   viewProject={t.projects.viewProject}
+                  onPreviewClick={() => goToProject(previewIndex)}
                 />
               </div>
             </motion.div>
-          ))}
+            );
+          })}
 
           <motion.div
             key={activeProject.slug}
