@@ -31,7 +31,9 @@ export default function ProjectPageContent({ project, nextProject }: Props) {
   const categoryLabel =
     project.categoryLabel?.[language] ?? projectTranslations.categories[project.categoryKey];
   const caseStudy =
-    project.slug === "kertesz-szigszer"
+    project.slug === "kovesd-a-hangot"
+      ? projectTranslations.caseStudies.kovesdAHangot
+      : project.slug === "kertesz-szigszer"
       ? projectTranslations.caseStudies.kerteszSzigszer
       : project.slug === "gibi-gyongy"
         ? projectTranslations.caseStudies.gibiGyongy

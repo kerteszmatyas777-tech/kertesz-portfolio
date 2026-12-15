@@ -27,6 +27,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Kövesd a Hangot!",
+    slug: "kovesd-a-hangot",
+    category: "Brand Identity",
+    categoryKey: "brandIdentity",
+    image: "/projects/kovesd a hangot/Kövesd a Hangot webre.png",
+
+    year: "",
+    client: "",
+    services: [],
+    colors: [
+      "#B3562C",
+      "#463327",
+      "#C59F68",
+      "#EBAA46",
+      "#E4C490",
+      "#5A92CB",
+      "#FBFBFB",
+    ],
+    overview: "",
+    challenge: "",
+    solution: "",
+    gallery: [
+      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat magyar.jpg",
+    ],
+    galleryEn: [
+      "/projects/kovesd a hangot/Kövesd a Hangot logo magyarazat angol.jpg",
+    ],
+  },
+
+  {
     title: "Gibi Gyöngy",
     slug: "gibi-gyongy",
     category: "Brand Identity",

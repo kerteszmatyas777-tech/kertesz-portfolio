@@ -4,14 +4,17 @@ import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../data/translations";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FadeIn from "./FadeIn";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Projects() {
   const { language } = useLanguage();
   const t = translations[language];
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isSliderPaused, setIsSliderPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const scrollToProject = (index: number) => {
     const carousel = carouselRef.current;
@@ -53,6 +56,26 @@ export default function Projects() {
 
     setActiveIndex(closestIndex);
   };
+
+  const activeProject = projects[activeIndex];
+  const previousProject = projects[(activeIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(activeIndex + 1) % projects.length];
+
+  const goToProject = (index: number) => {
+    const nextIndex = (index + projects.length) % projects.length;
+    setActiveIndex(nextIndex);
+    scrollToProject(nextIndex);
+  };
+
+  useEffect(() => {
+    if (isSliderPaused || prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % projects.length);
+    }, 5500);
+
+    return () => window.clearInterval(interval);
+  }, [isSliderPaused, prefersReducedMotion]);
 
   return (
     <section
@@ -130,20 +153,101 @@ export default function Projects() {
         </button>
       </div>
 
-      {/* Desktop */}
+      {/* Desktop 3D project slider */}
+      <div
+        className="mt-16 hidden lg:block"
+        onMouseEnter={() => setIsSliderPaused(true)}
+        onMouseLeave={() => setIsSliderPaused(false)}
+        onFocusCapture={() => setIsSliderPaused(true)}
+        onBlurCapture={() => setIsSliderPaused(false)}
+      >
+        <div className="relative mx-auto h-[min(54vw,800px)] min-h-[560px] max-w-[1360px] [perspective:1500px]">
+          {[
+            { project: previousProject, position: "left" as const },
+            { project: nextProject, position: "right" as const },
+          ].map(({ project, position }) => (
+            <motion.div
+              key={`${position}-${project.slug}`}
+              className={`pointer-events-none absolute top-4 h-[calc(100%-2rem)] w-[70%] ${position === "left" ? "left-0 origin-right" : "right-0 origin-left"}`}
+              initial={false}
+              animate={{
+                x: position === "left" ? "-16%" : "16%",
+                scale: 0.8,
+                rotateY: position === "left" ? 20 : -20,
+                opacity: 0.76,
+                z: -130,
+              }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="pointer-events-none h-full overflow-hidden rounded-[12px] brightness-[0.62] shadow-[0_24px_70px_rgba(17,59,142,0.22)]">
+                <ProjectCard
+                  title={project.title}
+                  category={project.categoryLabel?.[language] ?? t.projects.categories[project.categoryKey]}
+                  image={project.image}
+                  slug={project.slug}
+                  viewProject={t.projects.viewProject}
+                />
+              </div>
+            </motion.div>
+          ))}
 
-      <div className="mt-20 hidden gap-14 lg:grid lg:grid-cols-2">
-        {projects.map((project, index) => (
-          <FadeIn key={project.slug} delay={index * 0.07} className="h-full">
+          <motion.div
+            key={activeProject.slug}
+            className="absolute left-1/2 top-0 z-10 h-full w-[72%] [transform-style:preserve-3d]"
+            initial={{ opacity: 0, scale: 0.95, rotateY: -8, z: -50 }}
+            animate={{ opacity: 1, x: "-50%", scale: 1, rotateY: 0, z: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
             <ProjectCard
-              title={project.title}
-              category={project.categoryLabel?.[language] ?? t.projects.categories[project.categoryKey]}
-              image={project.image}
-              slug={project.slug}
+              title={activeProject.title}
+              category={activeProject.categoryLabel?.[language] ?? t.projects.categories[activeProject.categoryKey]}
+              image={activeProject.image}
+              slug={activeProject.slug}
               viewProject={t.projects.viewProject}
             />
-          </FadeIn>
-        ))}
+          </motion.div>
+        </div>
+
+        <div className="mx-auto mt-3 flex max-w-[1360px] items-center justify-between px-8">
+          <p className="min-w-20 text-xs font-semibold tracking-[0.2em] text-slate-400" aria-live="polite">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+          </p>
+
+          <div className="flex items-center gap-3" aria-label={t.projects.projectPagination}>
+            {projects.map((project, index) => (
+              <button
+                key={project.slug}
+                type="button"
+                onClick={() => goToProject(index)}
+                aria-label={`${t.projects.goToProject} ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                className={`h-2 rounded-full transition-all duration-300 ${index === activeIndex ? "w-7 bg-[var(--primary)]" : "w-2 bg-[var(--primary)]/25 hover:bg-[var(--primary)]/55"}`}
+              />
+            ))}
+          </div>
+
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={() => goToProject(activeIndex - 1)}
+              aria-label={t.projects.previousProject}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--primary)]/20 text-xl text-[var(--primary)] transition hover:-translate-y-0.5 hover:bg-[var(--primary)] hover:text-white hover:shadow-lg"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => goToProject(activeIndex + 1)}
+              aria-label={t.projects.nextProject}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--primary)]/20 text-xl text-[var(--primary)] transition hover:-translate-y-0.5 hover:bg-[var(--primary)] hover:text-white hover:shadow-lg"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <span className="sr-only" aria-live="polite">
+          {previousProject.title} — {activeProject.title} — {nextProject.title}
+        </span>
       </div>
     </section>
   );

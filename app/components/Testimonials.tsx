@@ -101,7 +101,7 @@ export default function Testimonials() {
                 return (
                   <article
                     key={item.project}
-                    className={`absolute left-0 top-0 flex h-[21rem] w-[calc(100%-2.5rem)] flex-col overflow-hidden rounded-[14px] border bg-white p-6 shadow-[0_22px_60px_rgba(17,59,142,0.12)] transition-all duration-500 ease-out sm:h-[22rem] md:p-8 lg:h-[24rem] ${
+                    className={`absolute left-0 top-0 flex h-[21rem] w-[calc(100%-2.5rem)] flex-col rounded-[14px] border bg-white p-6 shadow-[0_22px_60px_rgba(17,59,142,0.12)] transition-all duration-500 ease-out sm:h-[22rem] md:p-8 lg:h-[24rem] ${
                       isActive
                         ? "border-[var(--primary)]/20 opacity-100"
                         : "border-[var(--primary)]/10 opacity-90"
@@ -119,15 +119,6 @@ export default function Testimonials() {
                         className="absolute inset-0 z-20 bg-white/80 backdrop-blur-[1px]"
                       />
                     )}
-
-                    <div
-                      aria-hidden="true"
-                      className="absolute -right-14 -top-20 h-56 w-56 rounded-full border border-[var(--primary)]/10"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute -right-4 -top-8 h-36 w-36 rounded-full border border-[var(--primary)]/10"
-                    />
 
                     <div className={`relative ${isActive ? "" : "opacity-20 blur-[1px]"}`}>
                       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">

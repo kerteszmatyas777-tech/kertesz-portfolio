@@ -19,7 +19,7 @@ export default function Services() {
           {t.services.eyebrow}
         </p>
 
-        <h2 className="mt-5 max-w-3xl text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-[var(--primary)] md:text-6xl">
+        <h2 className="mt-5 max-w-3xl pb-1 text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-[var(--primary)] md:text-6xl">
           {t.services.title}
         </h2>
       </FadeIn>

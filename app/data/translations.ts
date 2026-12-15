@@ -33,6 +33,20 @@ export const translations = {
         publishing: "Publishing",
       },
       caseStudies: {
+        kovesdAHangot: {
+          overview:
+            "Kövesd a Hangot is a personal Christian blog centred on God’s voice: a voice that speaks, warns and guides. Through personal experiences and biblical reflections, it invites readers to recognise that voice amid the noise of everyday life.",
+          services: [
+            "Brand Identity",
+            "Logo Design",
+            "Art Direction",
+            "Digital Presence",
+          ],
+          challenge:
+            "The challenge was to translate the blog’s faith-centred, honest and personal point of view into a visual identity that feels direct, distinctive and lasting. It also needed to evoke the atmosphere of historic Christian publications and early-2000s nostalgia in a way that works naturally online.",
+          solution:
+            "I created a warm, personal and recognisable visual system that gives the blog a consistent home online. The result supports its essential message: not to follow the many human voices, but the voice that guides, protects and gives hope.",
+        },
         kerteszSzigszer: {
           overview:
             "Kertész Szigszer is an insulation and sheet metal company providing professional services in the field of mechanical insulation.",
@@ -442,6 +456,20 @@ export const translations = {
         publishing: "Kiadványtervezés",
       },
       caseStudies: {
+        kovesdAHangot: {
+          overview:
+            "A Kövesd a Hangot egy személyes hangvételű keresztény blog, amely Isten megszólító, figyelmeztető és vezető hangjáról szól. Az írások személyes átéléseken és bibliai üzeneteken keresztül segítenek felismerni ezt a Hangot a világ zajában.",
+          services: [
+            "Arculattervezés",
+            "Logótervezés",
+            "Art direction",
+            "Digitális megjelenés",
+          ],
+          challenge:
+            "A kihívás az volt, hogy a blog hitközpontú, őszinte és személyes gondolatiságát egy olyan vizuális arculatba fordítsam, amely egyszerre közvetlen, karakteres és időtálló. Fontos szempont volt a régi keresztény kiadványok hangulatának és a 2000-es évek eleji nosztalgiának modern, digitális felületen is működő megidézése.",
+          solution:
+            "Az arculat egy meleg, személyes és felismerhető vizuális rendszerre épül, amely egységes keretet ad a blog online megjelenésének. A végeredmény olyan karakteres identitás, amely méltó módon támogatja az üzenetet: nem az emberi hangokat fontos követni, hanem azt a Hangot, amely vezet, vigyáz és reményt ad.",
+        },
         kerteszSzigszer: {
           overview:
             "A Kertész Szigszer egy szigetelő és bádogozó cég, amely a gépészeti szigetelés területén nyújt professzionális szolgáltatásokat.",

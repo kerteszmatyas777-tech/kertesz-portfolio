@@ -54,8 +54,8 @@ export default function Home() {
       <About />
       <Services />
       <Testimonials />
-      <FAQ />
       <Contact />
+      <FAQ />
       <Footer />
     </>
   );
